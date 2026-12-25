@@ -71,6 +71,37 @@ const years = TRIPS.map(t => +t.date.slice(0, 4));
 document.getElementById('stats').textContent =
   `${countries} Countries · ${TRIPS.length} Cities · ${Math.min(...years)}–${Math.max(...years)}`;
 
+/* ===== Maximalist deco: floating city stickers + city ticker ===== */
+const STICKER_SLOTS = [
+  { left: '4%',  top: '58%' }, { right: '5%', top: '30%' },
+  { right: '12%', top: '62%' }, { left: '10%', top: '24%' },
+  { right: '22%', top: '13%' }, { left: '24%', top: '78%' },
+  { right: '6%', top: '82%' },  { left: '38%', top: '8%' },
+  { right: '34%', top: '84%' }, { left: '4%',  top: '38%' }
+];
+const stickerLayer = document.getElementById('sticker-layer');
+if (stickerLayer) {
+  TRIPS.forEach((t, i) => {
+    const cc = CITY_CULTURE[t.city];
+    if (!cc) return;
+    const chip = document.createElement('span');
+    chip.className = 'sticker-chip';
+    chip.textContent = cc.sticker;
+    Object.assign(chip.style, STICKER_SLOTS[i % STICKER_SLOTS.length]);
+    chip.style.setProperty('--rot', ((i * 37) % 17 - 8) + 'deg');
+    chip.style.animationDelay = (i * .35) + 's';
+    stickerLayer.appendChild(chip);
+  });
+}
+const tickerTrack = document.getElementById('ticker-track');
+if (tickerTrack) {
+  const items = TRIPS.map(t => {
+    const cc = CITY_CULTURE[t.city] || {};
+    return `<span><b>${t.city}</b>${cc.sticker || ''}</span>`;
+  }).join('');
+  tickerTrack.innerHTML = items + items;  // duplicated for a seamless loop
+}
+
 /* ===== Diary modal ===== */
 const overlay = document.getElementById('modal-overlay');
 const card = document.getElementById('diary-card');
@@ -89,9 +120,10 @@ function photoList(trip) {
    in the original Travel-Globe repo, so bare filenames are prefixed with the
    original site's URL. During local development they live in the photos/
    subfolder. Absolute http(s) URLs pass through unchanged. */
-const LOCAL_RUN = location.hostname === ''
+const FORCE_REMOTE = new URLSearchParams(location.search).has('remote');
+const LOCAL_RUN = !FORCE_REMOTE && (location.hostname === ''
   || location.hostname === 'localhost'
-  || location.hostname === '127.0.0.1';
+  || location.hostname === '127.0.0.1');
 
 const PHOTO_BASE = 'https://jennyyyyxu-commits.github.io/Travel-Globe/';
 
@@ -153,6 +185,12 @@ function openDiary(trip) {
   document.getElementById('info-history').textContent = trip.history;
   document.getElementById('diary-tips').innerHTML =
     trip.tips.map(t => `<li>${t}</li>`).join('');
+
+  // maximalist extras: local culture note + city sticker
+  const cc = CITY_CULTURE[trip.city] || {};
+  document.getElementById('info-culture').textContent = cc.culture || trip.history;
+  document.getElementById('diary-sticker').textContent = cc.sticker || '📍';
+  document.getElementById('culture-sticker').textContent = cc.sticker || '📍';
 
   overlay.classList.add('open');
   controls.autoRotate = false;   // hold still while reading
