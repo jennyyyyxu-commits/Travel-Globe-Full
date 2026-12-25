@@ -326,3 +326,80 @@ const TRIPS = [
     ]
   }
 ];
+
+/* ============================================================
+   MAXIMALIST EDITION — per-city culture notes & sticker emoji
+   Shown in the "Local Culture" card block and as decorative
+   stickers around the globe. Keyed by city name; add an entry
+   when adding a new trip.
+   ============================================================ */
+const CITY_CULTURE = {
+  'Sydney': {
+    sticker: '🦘',
+    culture: 'Surf-lifesaving is in Sydney\u2019s blood \u2014 red-and-yellow capped volunteers have guarded the beaches for over a century, and weekends are planned around the swell. Add flat whites, harbour ferries and the backyard barbie: that\u2019s the local religion.'
+  },
+  'Melbourne': {
+    sticker: '☕',
+    culture: 'Melbourne runs on laneway culture \u2014 hidden arcades, street-art alleys like Hosier Lane, and a near-religious coffee scene (the flat white was perfected here). AFL footy is the city\u2019s second language.'
+  },
+  'Geelong': {
+    sticker: '🌊',
+    culture: 'Geelong\u2019s 100+ painted waterfront bollards turned a working port into an open-air gallery \u2014 locals treat the seaside stroll past them as a city institution.'
+  },
+  'Cairns': {
+    sticker: '🐠',
+    culture: 'Life moves to the rhythm of reef and rainforest: crocodile-spotting cruises, mango season and barefoot boardwalks. The Great Barrier Reef isn\u2019t an attraction here \u2014 it\u2019s the neighbour.'
+  },
+  'Bangkok': {
+    sticker: '🛺',
+    culture: 'Bangkok never switches off: monks at dawn, tuk-tuks weaving through traffic (always agree on the price first!), floating markets and street food so good it earns Michelin stars. The wai \u2014 palms pressed together \u2014 is the daily greeting.'
+  },
+  'Phuket': {
+    sticker: '🏍️',
+    culture: 'The motorbike taxi is Phuket\u2019s signature ride \u2014 fearless drivers in coloured vests get you anywhere fast and cheap. Old Town\u2019s Sino-Portuguese shophouses and Andaman sunsets set the island\u2019s slower rhythm.'
+  },
+  'Changsha': {
+    sticker: '🌶️',
+    culture: 'Changsha is China\u2019s official "entertainment capital": the city switches on after 10pm with stinky tofu, crayfish, fiery Hunan stir-fries and long queues for Chayan Yuese milk tea.'
+  },
+  'Florence': {
+    sticker: '🎨',
+    culture: 'Florence still lives by Renaissance crafts \u2014 leather workshops, goldsmiths on Ponte Vecchio, and gelato perfected here centuries ago. The art isn\u2019t only in museums; it\u2019s the street plan itself.'
+  },
+  'Sorrento & Capri': {
+    sticker: '🍋',
+    culture: 'Everything is lemon \u2014 Sorrento\u2019s groves perfume the cliffs and limoncello flows at every table \u2014 while Capri owns the art of la passeggiata: the evening stroll, dressed your best. La dolce vita\u2019s home address.'
+  },
+  'Naples': {
+    sticker: '🍕',
+    culture: 'Naples invented pizza (the margherita was born for a queen in 1889) and takes espresso, football \u2014 Maradona is still a saint here \u2014 and loud, passionate daily life deadly seriously.'
+  },
+  'Milan': {
+    sticker: '👗',
+    culture: 'Milan is the world\u2019s fashion capital and the home of aperitivo: from 6 to 9pm the whole city sits down for spritz and snacks. Design week, Serie A football and the Duomo\u2019s marble forest set the calendar.'
+  },
+  'Dolomites': {
+    sticker: '🏔️',
+    culture: 'The Ladin valleys keep their own language, wood-carving craft and WWI-era via ferrata cliff paths. When the pale peaks glow pink at sunset \u2014 enrosadira \u2014 hikers actually stop and applaud.'
+  },
+  'Adelboden & Interlaken': {
+    sticker: '🐄',
+    culture: 'Switzerland runs on cowbells, alpine dairies and trains you can set your watch by. Chalet villages, fresh Alpk\u00e4se and yodelling festivals are the region\u2019s daily soundtrack.'
+  },
+  'Macau': {
+    sticker: '🥧',
+    culture: 'Macau is where Portuguese and Cantonese worlds fused: azulejo tiles beside temples, Portuguese egg tarts and pork-chop buns next to the world\u2019s densest casino skyline.'
+  },
+  'Philadelphia': {
+    sticker: '🔔',
+    culture: 'Philly culture is proudly unpolished: the great cheesesteak debate (Pat\u2019s vs Geno\u2019s), 4,000+ mural-covered walls, Rocky running up the art museum steps, and "Brotherly Love" as the civic motto.'
+  },
+  'Singapore': {
+    sticker: '🍜',
+    culture: 'The hawker centre is Singapore\u2019s living room \u2014 UNESCO-listed food courts where Hainanese chicken rice, laksa and char kway teow cost pocket change yet hold Michelin stars. Order your kopi in Singlish and you\u2019re a local.'
+  },
+  'Jinan': {
+    sticker: '⛲',
+    culture: 'Jinan lives around its springs: locals fill bottles at Black Tiger Spring at dawn, families chill watermelon in the spring water, and Qushuiting Street teahouses still brew with it \u2014 the "City of Springs" that poet Lao She loved.'
+  }
+};
